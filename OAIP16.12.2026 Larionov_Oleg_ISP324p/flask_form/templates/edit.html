@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование заявки</title>
+</head>
+<body>
+
+<h1>Редактирование заявки</h1>
+
+{% if error %}
+    <p style="color: red;">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+
+    <label>Имя:</label>
+    <input type="text" name="username"
+           value="{{ form_name if form_name is defined else application['name'] }}"
+           required>
+
+    <br><br>
+
+    <label>Возраст:</label>
+    <input type="number" name="age"
+           value="{{ form_age if form_age is defined else application['age'] }}"
+           min="14" max="100" required>
+
+    <br><br>
+
+    <label>Направление:</label>
+    <select name="direction" required>
+        {% set current_direction = form_direction if form_direction is defined else application['direction'] %}
+        <option value="Python" {% if current_direction == "Python" %}selected{% endif %}>Python</option>
+        <option value="Web-разработка" {% if current_direction == "Web-разработка" %}selected{% endif %}>Web-разработка</option>
+        <option value="Тестирование" {% if current_direction == "Тестирование" %}selected{% endif %}>Тестирование</option>
+    </select>
+
+    <br><br>
+
+    <label>Цель:</label>
+    <br>
+    <textarea name="goal" rows="4" required>{{ form_goal if form_goal is defined else application['goal'] }}</textarea>
+
+    <br><br>
+
+    <button type="submit">Сохранить изменения</button>
+
+</form>
+
+<hr>
+
+<a href="/applications">Отмена</a>
+
+</body>
+</html>
